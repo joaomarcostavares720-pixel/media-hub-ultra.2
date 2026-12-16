@@ -1,12 +1,14 @@
 /* ==========================================================
    MEDIA HUB ULTRA - app.js
+   Versão 2.2 - Compatível com os cartões premium e logos
    Samsung Smart TV U8600F (Tizen)
-   JavaScript puro (ES5), sem bibliotecas, sem frameworks.
+   JavaScript puro (ES5)
    ========================================================== */
+
 (function () {
   'use strict';
 
-  /* ---------- Configuração editável ---------- */
+  /* ---------- Categorias ---------- */
 
   var CATEGORIES = {
     movies: {
@@ -38,6 +40,17 @@
     settings: 'Configurações'
   };
 
+  var APP_CLASSES = [
+    'lotus',
+    'youtube',
+    'samsung',
+    'globoplay',
+    'apple',
+    'xbox',
+    'geforce',
+    'boosteroid'
+  ];
+
   var KEY_FAV = 'mhu:favoritos';
   var KEY_HIST = 'mhu:historico';
   var HIST_MAX = 24;
@@ -58,8 +71,8 @@
   /* ---------- Utilitários ---------- */
 
   var matchFn = Element.prototype.matches ||
-                Element.prototype.webkitMatchesSelector ||
-                Element.prototype.msMatchesSelector;
+    Element.prototype.webkitMatchesSelector ||
+    Element.prototype.msMatchesSelector;
 
   function $(sel, root) {
     return (root || document).querySelector(sel);
@@ -73,12 +86,15 @@
 
   function make(tag, cls, text) {
     var n = document.createElement(tag);
+
     if (cls) {
       n.className = cls;
     }
+
     if (text !== undefined && text !== null) {
       n.textContent = text;
     }
+
     return n;
   }
 
@@ -87,19 +103,21 @@
       if (matchFn.call(n, sel)) {
         return n;
       }
+
       n = n.parentNode;
     }
+
     return null;
   }
 
   function clear(n) {
-    while (n.firstChild) {
+    while (n && n.firstChild) {
       n.removeChild(n.firstChild);
     }
   }
 
   function isVisible(n) {
-    return n.offsetWidth > 0 || n.offsetHeight > 0;
+    return !!n && (n.offsetWidth > 0 || n.offsetHeight > 0);
   }
 
   function norm(s) {
@@ -112,13 +130,15 @@
     return s.replace(/^\s+|\s+$/g, '');
   }
 
-  /* ---------- Armazenamento local ---------- */
+  /* ---------- Armazenamento ---------- */
 
   var storage = (function () {
     try {
       var t = '__mhu_teste__';
+
       window.localStorage.setItem(t, t);
       window.localStorage.removeItem(t);
+
       return window.localStorage;
     } catch (e) {
       return null;
@@ -151,7 +171,7 @@
       storage.setItem(KEY_FAV, JSON.stringify(state.fav));
       storage.setItem(KEY_HIST, JSON.stringify(state.hist));
     } catch (e) {
-      /* segue só em memória */
+      /* Continua funcionando em memória */
     }
   }
 
@@ -161,30 +181,57 @@
   var APP_IDS = [];
 
   function collectApps() {
-    $$('.app-list .app-card').forEach(function (card) {
-      for (var i = 0; i < card.classList.length; i++) {
-        var c = card.classList[i];
+    APP_NODES = {};
+    APP_IDS = [];
 
-        if (c !== 'app-card') {
-          APP_NODES[c] = card;
-          APP_IDS.push(c);
+    $$('.app-list .app-card').forEach(function (card) {
+      var id = null;
+      var i;
+
+      for (i = 0; i < APP_CLASSES.length; i++) {
+        if (
+          card.classList.contains('logo-' + APP_CLASSES[i]) ||
+          card.classList.contains(APP_CLASSES[i])
+        ) {
+          id = APP_CLASSES[i];
           break;
         }
+      }
+
+      if (id && !APP_NODES[id]) {
+        APP_NODES[id] = card;
+        APP_IDS.push(id);
       }
     });
   }
 
   function idOf(card) {
-    for (var i = 0; i < card.classList.length; i++) {
-      if (APP_NODES[card.classList[i]]) {
-        return card.classList[i];
+    if (!card) {
+      return null;
+    }
+
+    for (var i = 0; i < APP_CLASSES.length; i++) {
+      var id = APP_CLASSES[i];
+
+      if (
+        card.classList.contains('logo-' + id) ||
+        card.classList.contains(id)
+      ) {
+        return id;
       }
     }
+
     return null;
   }
 
   function appName(id) {
-    var spans = APP_NODES[id].getElementsByTagName('span');
+    var card = APP_NODES[id];
+
+    if (!card) {
+      return id;
+    }
+
+    var spans = card.getElementsByTagName('span');
 
     return spans.length
       ? spans[spans.length - 1].textContent
@@ -304,17 +351,13 @@
       return;
     }
 
-    var list = [
-      {
-        id: id,
-        t: new Date().getTime()
-      }
-    ];
-
-    var i;
+    var list = [{
+      id: id,
+      t: new Date().getTime()
+    }];
 
     for (
-      i = 0;
+      var i = 0;
       i < state.hist.length && list.length < HIST_MAX;
       i++
     ) {
@@ -440,7 +483,9 @@
     var g = make('div', 'app-list');
 
     for (var i = 0; i < ids.length; i++) {
-      g.appendChild(cloneApp(ids[i]));
+      if (APP_NODES[ids[i]]) {
+        g.appendChild(cloneApp(ids[i]));
+      }
     }
 
     return g;
@@ -469,9 +514,8 @@
   function renderCategory(page) {
     var cat = CATEGORIES[page];
     var ids = [];
-    var i;
 
-    for (i = 0; i < cat.apps.length; i++) {
+    for (var i = 0; i < cat.apps.length; i++) {
       if (APP_NODES[cat.apps[i]]) {
         ids.push(cat.apps[i]);
       }
@@ -684,6 +728,7 @@
           'Nenhum resultado para "' + query + '".'
         )
       );
+
       return;
     }
 
@@ -732,7 +777,7 @@
     var r = n.getBoundingClientRect();
 
     var h = window.innerHeight ||
-            document.documentElement.clientHeight;
+      document.documentElement.clientHeight;
 
     var m = h * 0.15;
 
@@ -790,11 +835,11 @@
       focusEl(
         $('.navigation .nav-item.active') || list[0]
       );
+
       return;
     }
 
     var r = cur.getBoundingClientRect();
-
     var cx = r.left + r.width / 2;
     var cy = r.top + r.height / 2;
 
@@ -867,6 +912,7 @@
 
       e.preventDefault();
       move(k);
+
       return;
     }
 
@@ -879,6 +925,7 @@
         e.preventDefault();
         navigate('home', 'content');
       }
+
       return;
     }
 
@@ -980,7 +1027,7 @@
         window.tizen.tvinputdevice.registerKey('ColorF0Red');
       }
     } catch (e) {
-      /* fora do ambiente Tizen: ignora */
+      /* Fora do ambiente Tizen */
     }
   }
 
