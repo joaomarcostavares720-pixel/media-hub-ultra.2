@@ -1,7 +1,7 @@
 /* ==========================================================
    MEDIA HUB ULTRA - app.js
-   Versão 2.2 - Compatível com os cartões premium e logos
-   Samsung Smart TV U8600F (Tizen)
+   Versão 2.3 - Correção de identificação dos aplicativos
+   Samsung Smart TV U8600F
    JavaScript puro (ES5)
    ========================================================== */
 
@@ -39,17 +39,6 @@
     history: 'Histórico',
     settings: 'Configurações'
   };
-
-  var APP_CLASSES = [
-    'lotus',
-    'youtube',
-    'samsung',
-    'globoplay',
-    'apple',
-    'xbox',
-    'geforce',
-    'boosteroid'
-  ];
 
   var KEY_FAV = 'mhu:favoritos';
   var KEY_HIST = 'mhu:historico';
@@ -117,7 +106,10 @@
   }
 
   function isVisible(n) {
-    return !!n && (n.offsetWidth > 0 || n.offsetHeight > 0);
+    return !!n && (
+      n.offsetWidth > 0 ||
+      n.offsetHeight > 0
+    );
   }
 
   function norm(s) {
@@ -175,28 +167,46 @@
     }
   }
 
-  /* ---------- Aplicativos ---------- */
+  /* ---------- Identificação dos aplicativos ---------- */
 
   var APP_NODES = {};
   var APP_IDS = [];
+
+  var LOGO_TO_ID = {
+    'logo-lotus': 'lotus',
+    'logo-youtube': 'youtube',
+    'logo-samsung': 'samsung',
+    'logo-globoplay': 'globoplay',
+    'logo-apple': 'apple',
+    'logo-xbox': 'xbox',
+    'logo-nvidia': 'geforce',
+    'logo-boosteroid': 'boosteroid'
+  };
+
+  function appIdFromCard(card) {
+    var logo = $('.app-logo', card);
+
+    if (!logo) {
+      return null;
+    }
+
+    for (var i = 0; i < logo.classList.length; i++) {
+      var id = LOGO_TO_ID[logo.classList[i]];
+
+      if (id) {
+        return id;
+      }
+    }
+
+    return null;
+  }
 
   function collectApps() {
     APP_NODES = {};
     APP_IDS = [];
 
     $$('.app-list .app-card').forEach(function (card) {
-      var id = null;
-      var i;
-
-      for (i = 0; i < APP_CLASSES.length; i++) {
-        if (
-          card.classList.contains('logo-' + APP_CLASSES[i]) ||
-          card.classList.contains(APP_CLASSES[i])
-        ) {
-          id = APP_CLASSES[i];
-          break;
-        }
-      }
+      var id = appIdFromCard(card);
 
       if (id && !APP_NODES[id]) {
         APP_NODES[id] = card;
@@ -206,22 +216,7 @@
   }
 
   function idOf(card) {
-    if (!card) {
-      return null;
-    }
-
-    for (var i = 0; i < APP_CLASSES.length; i++) {
-      var id = APP_CLASSES[i];
-
-      if (
-        card.classList.contains('logo-' + id) ||
-        card.classList.contains(id)
-      ) {
-        return id;
-      }
-    }
-
-    return null;
+    return appIdFromCard(card);
   }
 
   function appName(id) {
@@ -595,7 +590,6 @@
       );
 
       view.appendChild(appGrid(ids));
-
       view.appendChild(
         actionButton('clear-hist', 'Limpar histórico')
       );
