@@ -532,3 +532,160 @@ button:active {
   padding: 0.4rem;
   margin-top: 1rem;
 }
+/* =================================
+   MEDIA HUB ULTRA 2.0
+   VISUAL PREMIUM
+================================= */
+
+.hero {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 78% 35%, rgba(128,169,138,.35), transparent 32%),
+    linear-gradient(120deg, #292f2a 0%, #48564a 55%, #829984 100%);
+  border-radius: 28px;
+  padding: 55px;
+  margin: 25px 0 45px;
+  color: #fff;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(20,27,22,.88), rgba(20,27,22,.18));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.hero .eyebrow {
+  display: inline-block;
+  color: #b9d6bd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.08;
+  max-width: 560px;
+  margin: 0 0 20px;
+}
+
+.hero p {
+  color: #e5e9e3;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 460px;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero .primary-button,
+.hero .secondary-button {
+  min-height: 48px;
+  padding: 0 25px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.hero .primary-button {
+  background: #a9c9ad;
+  color: #202b22;
+  border: 1px solid #a9c9ad;
+}
+
+.hero .secondary-button {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.45);
+}
+
+.hero-decoration {
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  background: radial-gradient(circle, rgba(255,255,255,.16), rgba(255,255,255,.02) 70%);
+  box-shadow: 0 0 90px rgba(169,201,173,.15);
+}
+
+.hero-decoration span {
+  font-size: 100px;
+  font-weight: 900;
+  letter-spacing: -12px;
+  color: rgba(255,255,255,.17);
+}
+
+.app-card,
+.library-card {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.app-card:focus,
+.app-card:hover,
+.library-card:focus,
+.library-card:hover {
+  outline: 3px solid #80a98a;
+  outline-offset: 5px;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(40,55,42,.15);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #80a98a;
+  outline-offset: 5px;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 380px;
+    padding: 30px;
+  }
+
+  .hero-decoration {
+    width: 140px;
+    height: 140px;
+    right: -20px;
+    top: 20%;
+  }
+
+  .hero-decoration span {
+    font-size: 55px;
+    letter-spacing: -7px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+}
