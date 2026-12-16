@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F3EBDD">
+  <meta name="description" content="MEDIA HUB ULTRA - Sua central de entretenimento">
+  <title>MEDIA HUB ULTRA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">M</span>
+        <span>MEDIA HUB</span>
+      </div>
+
+      <div class="top-actions">
+        <button aria-label="Favoritos" data-page="favorites">♡</button>
+        <button aria-label="Histórico" data-page="history">◷</button>
+        <button aria-label="Configurações" data-page="settings">⚙</button>
+      </div>
+    </header>
+
+    <nav class="navigation" aria-label="Menu principal">
+      <button class="nav-item active" data-page="home">Para você</button>
+      <button class="nav-item" data-page="explore">Explorar</button>
+      <button class="nav-item" data-page="movies">Filmes</button>
+      <button class="nav-item" data-page="series">Séries</button>
+      <button class="nav-item" data-page="games">Jogos</button>
+      <button class="nav-item" data-page="apps">Aplicativos</button>
+    </nav>
+
+    <main id="main-content">
+
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <span class="eyebrow">SUA CENTRAL DE ENTRETENIMENTO</span>
+          <h1>Seu próximo destino começa aqui.</h1>
+          <p>Filmes, séries, jogos e aplicativos em um só lugar.</p>
+          <button class="primary-button" data-page="explore">
+            Explorar agora
+          </button>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <h2>Seus aplicativos</h2>
+          <span>ACESSO RÁPIDO</span>
+        </div>
+
+        <div class="app-list">
+
+          <a class="app-card lotus"
+             href="https://play.lotus.cymru/"
+             target="_blank" rel="noopener">
+            <span class="app-logo">LOTUS</span>
+            <span>Lotus IPTV</span>
+          </a>
+
+          <a class="app-card youtube"
+             href="https://www.youtube.com/"
+             target="_blank" rel="noopener">
+            <span class="app-logo">▶ YouTube</span>
+            <span>YouTube</span>
+          </a>
+
+          <a class="app-card samsung"
+             href="https://www.samsungtvplus.com/"
+             target="_blank" rel="noopener">
+            <span class="app-logo">S+</span>
+            <span>Samsung TV Plus</span>
+          </a>
+
+          <a class="app-card globoplay"
+             href="https://globoplay.globo.com/"
+             target="_blank" rel="noopener">
+            <span class="app-logo">globo play</span>
+            <span>Globoplay</span>
+          </a>
+
+          <a class="app-card apple"
+             href="https://tv.apple.com/"
+             target="_blank" rel="noopener">
+            <span class="app-logo">tv</span>
+            <span>Apple TV</span>
+          </a>
+
+          <a class="app-card xbox"
+             href="https://www.xbox.com/play"
+             target="_blank" rel="noopener">
+            <span class="app-logo">XBOX</span>
+            <span>Xbox Cloud</span>
+          </a>
+
+          <a class="app-card geforce"
+             href="https://play.geforcenow.com/"
+             target="_blank" rel="noopener">
+            <span class="app-logo">NVIDIA</span>
+            <span>GeForce NOW</span>
+          </a>
+
+          <a class="app-card boosteroid"
+             href="https://cloud.boosteroid.com/"
+             target="_blank" rel="noopener">
+            <span class="app-logo">BOOST</span>
+            <span>Boosteroid</span>
+          </a>
+
+        </div>
+      </section>
+
+      <section class="content-section" id="library">
+        <div class="section-heading">
+          <h2>Sua biblioteca</h2>
+          <span>SEUS CONTEÚDOS</span>
+        </div>
+
+        <div class="library-grid">
+          <button class="library-card" data-page="movies">
+            <span>🎬</span>
+            <strong>Filmes</strong>
+            <small>Explore sua coleção</small>
+          </button>
+
+          <button class="library-card" data-page="series">
+            <span>📺</span>
+            <strong>Séries</strong>
+            <small>Suas séries favoritas</small>
+          </button>
+
+          <button class="library-card" data-page="games">
+            <span>🎮</span>
+            <strong>Jogos</strong>
+            <small>Seu universo gamer</small>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>MEDIA HUB ULTRA</span>
+      <span>ENTERTAINMENT CENTER</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
+
